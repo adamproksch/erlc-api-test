@@ -14,7 +14,7 @@ def _send(logs):
         req = urllib.request.Request(
             _cfg["url"].rstrip("/") + "/ingest",
             data=json.dumps({"app": _cfg["app"], "kind": _cfg.get("kind", "bot"), "logs": logs}).encode(),
-            headers={"Content-Type": "application/json", "x-log-key": _cfg["key"]},
+            headers={"Content-Type": "application/json", "x-log-key": _cfg["key"], "User-Agent": "adam-logger/1.0 (+https://api.adamproksch.com)"},
             method="POST",
         )
         urllib.request.urlopen(req, timeout=5)

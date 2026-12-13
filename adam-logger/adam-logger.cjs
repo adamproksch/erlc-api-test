@@ -15,7 +15,7 @@ module.exports = function startLogger({ url = process.env.LOG_URL || "https://ap
     try {
       await fetch(endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "x-log-key": key },
+        headers: { "Content-Type": "application/json", "x-log-key": key, "User-Agent": "adam-logger/1.0 (+https://api.adamproksch.com)" },
         body: JSON.stringify({ app, kind, logs }),
       });
     } catch { /* API down — never crash the bot over logging */ }
